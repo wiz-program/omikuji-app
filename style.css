@@ -1,0 +1,157 @@
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.omikuji {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  max-width: 600px;
+  gap: 20px;
+}
+
+.omikuji-title {
+  font-size: 2rem;
+  margin: 0;
+  font-weight: bold;
+}
+
+.omikuji-result-text {
+  font-size: 1.2rem;
+  margin: 0;
+  color: #333;
+}
+
+.omikuji-result-img {
+  width: 400px;
+  height: 400px;
+  max-width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.1s ease;
+}
+
+/* シャカシャカ振るアニメーション */
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  10% {
+    transform: translateX(-10px) rotate(-5deg);
+  }
+  20% {
+    transform: translateX(10px) rotate(5deg);
+  }
+  30% {
+    transform: translateX(-10px) rotate(-5deg);
+  }
+  40% {
+    transform: translateX(10px) rotate(5deg);
+  }
+  50% {
+    transform: translateX(-10px) rotate(-5deg);
+  }
+  60% {
+    transform: translateX(10px) rotate(5deg);
+  }
+  70% {
+    transform: translateX(-10px) rotate(-5deg);
+  }
+  80% {
+    transform: translateX(10px) rotate(5deg);
+  }
+  90% {
+    transform: translateX(-10px) rotate(-5deg);
+  }
+}
+
+.omikuji-result-img.shaking {
+  animation: shake 0.8s ease-in-out;
+}
+
+.omikuji-result-button {
+  margin-top: 10px;
+  padding: 12px 32px;
+  font-size: 1.1rem;
+  background-color: #ff6b6b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-weight: bold;
+}
+
+.omikuji-result-button:hover {
+  background-color: #ff5252;
+}
+
+.omikuji-result-button:active {
+  background-color: #ff3838;
+}
+
+/* モバイル対応 */
+@media (max-width: 768px) {
+  body {
+    padding: 15px;
+  }
+
+  .omikuji {
+    gap: 15px;
+    max-width: 100%;
+  }
+
+  .omikuji-title {
+    font-size: 1.5rem;
+  }
+
+  .omikuji-result-text {
+    font-size: 1rem;
+  }
+
+  .omikuji-result-img {
+    width: 100%;
+    max-width: 350px;
+    height: 350px;
+    max-height: 350px;
+  }
+
+  .omikuji-result-button {
+    padding: 10px 24px;
+    font-size: 1rem;
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+/* 小さなモバイルデバイス */
+@media (max-width: 480px) {
+  .omikuji-title {
+    font-size: 1.3rem;
+  }
+
+  .omikuji-result-text {
+    font-size: 0.9rem;
+  }
+
+  .omikuji-result-img {
+    width: 100%;
+    max-width: 280px;
+    height: 280px;
+    max-height: 280px;
+  }
+
+  .omikuji-result-button {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+  }
+}
